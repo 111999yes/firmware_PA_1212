@@ -115,7 +115,7 @@ void player_task(void *task_arg)
                 printf("[PLAYER] %s -> %s\n", player_state_name(player_origin_state), player_state_name(player.state));
                 if (player.state == PLAYER_STATE_PLAYING)
                 {
-                    printf("Playing frame %u\n", player.next_frame++);
+                    printf("Playing frame %lu\n", player.next_frame++);
                     next_output_time = xTaskGetTickCount() + pdMS_TO_TICKS(APP_FRAME_INTERVAL_MS);
                 }
             }
@@ -134,7 +134,7 @@ void player_task(void *task_arg)
             now = xTaskGetTickCount();
             if ((int32_t)(now - next_output_time) >= 0)
             {
-                printf("Playing frame %u\n", player.next_frame++);
+                printf("Playing frame %lu\n", player.next_frame++);
                 next_output_time += pdMS_TO_TICKS(APP_FRAME_INTERVAL_MS);
             }
         }
