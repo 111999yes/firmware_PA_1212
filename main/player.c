@@ -124,7 +124,7 @@ void player_task(void *task_arg)
         {
             // TODO: handle tick counter wraparound
             TickType_t now = xTaskGetTickCount();
-            if (xQueueReceive(event_queue, &incoming_event, ((next_output_time > now) ? (next_output_time - now) : 0)) == pdTRUE)
+            if (xQueueReceive(event_queue, &incoming_event, (((int32_t)(next_output_time - now) > 0) ? (next_output_time - now) : 0)) == pdTRUE)
             {
                 if (player_handle_event(&player, incoming_event))
                 {
@@ -132,7 +132,7 @@ void player_task(void *task_arg)
                     continue;
                 }
             }
-            if (now >= next_output_time)
+            if ((int32_t)(now - next_output_time) > 0)
             {
                 printf("Playing frame %u\n", player.next_frame++);
                 next_output_time += pdMS_TO_TICKS(APP_FRAME_INTERVAL_MS);
